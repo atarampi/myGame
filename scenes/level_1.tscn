@@ -27,11 +27,13 @@ offset_bottom = 720.0
 color = Color(0.22, 0.06, 0.24, 0.45)
 
 [node name="ParallaxFar" type="Parallax2D" parent="."]
+z_index = -20
 scroll_scale = Vector2(0.18, 0.05)
 
 [node name="SkylineFar" type="Node2D" parent="ParallaxFar"]
 
 [node name="ParallaxMid" type="Parallax2D" parent="."]
+z_index = -10
 scroll_scale = Vector2(0.42, 0.12)
 
 [node name="SkylineMid" type="Node2D" parent="ParallaxMid"]
@@ -39,6 +41,7 @@ scroll_scale = Vector2(0.42, 0.12)
 [node name="WorldSolids" type="Node2D" parent="."]
 
 [node name="Drones" type="Node2D" parent="."]
+z_index = 4
 
 [node name="ExtractionBeacon" type="Area2D" parent="."]
 position = Vector2(3220, 400)
@@ -49,6 +52,7 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_beacon")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
+z_index = 5
 position = Vector2(140, 540)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]

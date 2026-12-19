@@ -21,12 +21,28 @@ func _ready() -> void:
 func _play_intro_cutscene() -> void:
 	var beats: Array[Dictionary] = [
 		{
-			"panel_id": "city_skyline",
+			# Multi-layer PNG parallax example! Back layer moves slowest, foreground moves fastest.
+			"layers": [
+				{
+					"path": "res://art/parallax_demo/layer_1_sky.png",
+					"from": Vector2(-18, -14),
+					"to": Vector2(0, -10),
+				},
+				{
+					"path": "res://art/parallax_demo/layer_2_city_mid.png",
+					"from": Vector2(-75, -36),
+					"to": Vector2(-10, -28),
+				},
+				{
+					"path": "res://art/parallax_demo/layer_3_kai_fg.png",
+					"from": Vector2(-160, -56),
+					"to": Vector2(-20, -48),
+				},
+			],
+			"pan_duration": 6.0,
 			"speaker": "SECTOR 9 // 02:14 AM",
 			"speaker_color": Color(1.0, 0.85, 0.25),
 			"text": "Rain washes the neon skyline of Neo-Kyoto. Above the clouds, Helios Corp's orbital spire locks down the entire transit grid.",
-			"pan_from": Vector2(-55, -20),
-			"pan_to": Vector2(0, -4),
 			"flash": false,
 			"shake": 0.0,
 		},

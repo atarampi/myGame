@@ -138,7 +138,7 @@ func _spawn_drones() -> void:
 
 
 func _build_parallax_art() -> void:
-	# Far parallax skyline (slow moving megastructures).
+	# Far parallax skyline (soft, distant atmospheric silhouettes).
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9001
 	var x := 0.0
@@ -148,17 +148,17 @@ func _build_parallax_art() -> void:
 		var b := ColorRect.new()
 		b.position = Vector2(x, 720.0 - h)
 		b.size = Vector2(w, h)
-		b.color = Color(0.05, 0.06, 0.13)
+		b.color = Color(0.08, 0.06, 0.16, 0.72)
 		skyline_far.add_child(b)
 
 		var trim := ColorRect.new()
 		trim.position = Vector2(x, 720.0 - h)
-		trim.size = Vector2(3.0, h)
-		trim.color = Color(0.16, 0.85, 1.0, 0.35) if int(x) % 2 == 0 else Color(1.0, 0.2, 0.55, 0.35)
+		trim.size = Vector2(2.0, h)
+		trim.color = Color(0.22, 0.68, 0.85, 0.18) if int(x) % 2 == 0 else Color(0.85, 0.25, 0.55, 0.18)
 		skyline_far.add_child(trim)
 		x += w + rng.randf_range(16.0, 45.0)
 
-	# Mid parallax skyline (closer darker spires with neon billboards).
+	# Mid parallax skyline (muted violet-navy spires with soft background signs).
 	x = 40.0
 	while x < 2800.0:
 		var w := rng.randf_range(90.0, 180.0)
@@ -166,13 +166,13 @@ func _build_parallax_art() -> void:
 		var b := ColorRect.new()
 		b.position = Vector2(x, 720.0 - h)
 		b.size = Vector2(w, h)
-		b.color = Color(0.07, 0.08, 0.16, 0.92)
+		b.color = Color(0.10, 0.08, 0.20, 0.78)
 		skyline_mid.add_child(b)
 
 		var sign_box := ColorRect.new()
 		sign_box.position = Vector2(x + 16.0, 720.0 - h + 28.0)
-		sign_box.size = Vector2(w - 32.0, 16.0)
-		sign_box.color = Color(1.0, 0.22, 0.58, 0.65) if rng.randf() > 0.5 else Color(0.16, 0.94, 1.0, 0.65)
+		sign_box.size = Vector2(w - 32.0, 12.0)
+		sign_box.color = Color(0.85, 0.22, 0.52, 0.28) if rng.randf() > 0.5 else Color(0.18, 0.75, 0.88, 0.28)
 		skyline_mid.add_child(sign_box)
 		x += w + rng.randf_range(55.0, 130.0)
 
@@ -233,22 +233,30 @@ func _on_beacon_entered(body: Node2D) -> void:
 
 
 func _draw() -> void:
-	# Draw bold comic-inked rooftops & neon trim edges.
+	# Draw bold comic-inked playable rooftops & high-contrast neon top edges.
 	for entry in _platforms:
 		var rect: Rect2 = entry[0]
 		var trim: Color = entry[1]
 		if rect.position.x < 0.0 or rect.position.x >= LEVEL_WIDTH:
 			continue
-		draw_rect(rect, Color(0.06, 0.07, 0.13))
+		# Solid dark foreground silhouette + lighter top deck cap so jumpable ledges pop.
+		draw_rect(rect, Color(0.04, 0.05, 0.10))
+		var deck_h := minf(12.0, rect.size.y)
+		draw_rect(Rect2(rect.position.x, rect.position.y, rect.size.x, deck_h), trim * Color(0.28, 0.28, 0.28, 1.0))
 		# Subtle comic structural grid lines on buildings.
 		if rect.size.y > 60.0:
 			var gx := rect.position.x + 40.0
 			while gx < rect.end.x - 20.0:
-				draw_line(Vector2(gx, rect.position.y + 16.0), Vector2(gx, rect.end.y), Color(0.12, 0.15, 0.25, 0.55), 2.0)
+				draw_line(Vector2(gx, rect.position.y + 16.0), Vector2(gx, rect.end.y), Color(0.14, 0.18, 0.30, 0.65), 2.0)
 				gx += 64.0
-		# Crisp black ink border + bright neon top/side edge.
+		# Crisp black ink border + bright glowing neon top ledge & climbable side rails.
 		draw_rect(rect, Color(0.01, 0.01, 0.03), false, 4.0)
-		draw_line(rect.position, Vector2(rect.end.x, rect.position.y), trim, 4.0)
+		draw_line(rect.position, Vector2(rect.end.x, rect.position.y), trim, 5.0)
+		draw_line(Vector2(rect.position.x, rect.position.y + 2.0), Vector2(rect.end.x, rect.position.y + 2.0), Color(1, 1, 1, 0.55), 1.5)
+		if rect.size.y >= 180.0:
+			# Highlight vertical faces on tall wall-jumpable structures.
+			draw_line(rect.position, Vector2(rect.position.x, rect.end.y), trim * Color(1, 1, 1, 0.75), 3.0)
+			draw_line(Vector2(rect.end.x, rect.position.y), Vector2(rect.end.x, rect.end.y), trim * Color(1, 1, 1, 0.75), 3.0)
 
 	# Visual hint chevron inside the wall-jump chimney!
 	var pulse := 0.5 + 0.5 * sin(_time * 5.0)
