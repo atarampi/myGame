@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+*.translation
+
+# Imported textures and samples (auto-regenerated inside .godot/)
+# Note: keep *.import files tracked once you add images/audio assets.
+
+# Exported builds and presets (may contain credentials/keystore paths)
+export_presets.cfg
+builds/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
