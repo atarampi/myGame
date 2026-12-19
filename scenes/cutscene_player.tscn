@@ -1,0 +1,148 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1_cutscene"]
+[ext_resource type="Script" path="res://scripts/comic_panel_art.gd" id="2_panel_art"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_border"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.95, 0.97, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue_box"]
+bg_color = Color(0.05, 0.06, 0.11, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.18, 0.92, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speaker_badge"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.12, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.97, 1, 0.85)
+
+[node name="CutscenePlayer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cutscene")
+
+[node name="LetterboxBG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 1)
+
+[node name="StageFrame" type="Control" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 1216.0
+offset_bottom = 496.0
+
+[node name="PanelMask" type="Control" parent="StageFrame"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelArt" type="Control" parent="StageFrame/PanelMask"]
+layout_mode = 0
+offset_right = 1240.0
+offset_bottom = 510.0
+script = ExtResource("2_panel_art")
+
+[node name="PanelTexture" type="TextureRect" parent="StageFrame/PanelMask"]
+visible = false
+layout_mode = 0
+offset_right = 1240.0
+offset_bottom = 510.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FrameBorder" type="Panel" parent="StageFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_border")
+
+[node name="DialogueBox" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 520.0
+offset_right = 1216.0
+offset_bottom = 684.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue_box")
+
+[node name="Margin" type="MarginContainer" parent="DialogueBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="DialogueBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerBadge" type="PanelContainer" parent="DialogueBox/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_speaker_badge")
+
+[node name="SpeakerLabel" type="Label" parent="DialogueBox/Margin/VBox/SpeakerBadge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "KAI"
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "..."
+autowrap_mode = 3
+
+[node name="PromptLabel" type="Label" parent="DialogueBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.78, 0.9, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "[SPACE / ENTER] Continue    •    [ESC] Skip"
+horizontal_alignment = 2
+
+[node name="FlashOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
