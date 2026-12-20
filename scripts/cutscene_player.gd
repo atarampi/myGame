@@ -32,6 +32,7 @@ var _beats: Array[Dictionary] = []
 var _index: int = 0
 var _typing: bool = false
 var _type_progress: float = 0.0
+var _last_visible_chars: int = 0
 var _chars_per_second: float = 48.0
 var _shake_amount: float = 0.0
 var _base_frame_pos: Vector2 = Vector2.ZERO
@@ -52,11 +53,16 @@ func play_sequence(beats: Array[Dictionary]) -> void:
 
 
 func _process(delta: float) -> void:
-	# Typewriter text reveal.
+	# Typewriter text reveal with subtle retro dialogue blips.
 	if _typing:
 		_type_progress += _chars_per_second * delta
 		var total := dialogue_label.text.length()
-		dialogue_label.visible_characters = mini(int(_type_progress), total)
+		var new_visible := mini(int(_type_progress), total)
+		if new_visible > _last_visible_chars:
+			if new_visible % 3 == 0 and dialogue_label.text[new_visible - 1] != " ":
+				AudioManager.play_sfx("text_blip", 0.06)
+			_last_visible_chars = new_visible
+		dialogue_label.visible_characters = new_visible
 		if dialogue_label.visible_characters >= total:
 			_typing = false
 			prompt_label.visible = true
@@ -158,11 +164,13 @@ func _show_beat(idx: int) -> void:
 	dialogue_label.text = beat.get("text", "")
 	dialogue_label.visible_characters = 0
 	_type_progress = 0.0
+	_last_visible_chars = 0
 	_typing = true
 	prompt_label.visible = false
 
 	# Dramatic flash & shake.
 	if beat.get("flash", false):
+		AudioManager.play_sfx("panel_flash")
 		flash_overlay.color = Color(1, 1, 1, 0.9)
 		var flash_tween := create_tween()
 		flash_tween.tween_property(flash_overlay, "color:a", 0.0, 0.35).set_ease(Tween.EASE_OUT)

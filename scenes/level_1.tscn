@@ -87,4 +87,4 @@ offset_right = 960.0
 offset_bottom = 708.0
 theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 0.85)
 theme_override_font_sizes/font_size = 15
-text = "A / D  Move    •    SPACE / W  Jump & Wall-Jump    •    J / Z / Click  Plasma Slash    •    Reach the green Extraction Beacon"
+text = "A / D  Move    •    SPACE / W  Jump & Wall-Jump    •    J / Z / Click  Slash    •    M  Mute    •    Reach the green Beacon"

@@ -82,6 +82,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump_velocity
 			_coyote_timer = 0.0
 			_jump_buffer_timer = 0.0
+			AudioManager.play_sfx("jump", 0.06)
 		elif is_on_wall_only():
 			var wall_normal := get_wall_normal()
 			velocity.x = wall_normal.x * wall_jump_push
@@ -91,6 +92,7 @@ func _physics_process(delta: float) -> void:
 			_wall_jump_lock = 0.14
 			_jump_buffer_timer = 0.0
 			_is_wall_sliding = false
+			AudioManager.play_sfx("jump", 0.10)
 
 	# Variable jump height: release Jump early for a shorter hop.
 	if Input.is_action_just_released("jump") and velocity.y < -180.0:
@@ -121,6 +123,7 @@ func _start_attack() -> void:
 	_attack_timer = 0.13
 	_attack_cooldown = 0.24
 	slash_shape.disabled = false
+	AudioManager.play_sfx("slash", 0.08)
 
 
 func _on_slash_area_entered(area: Area2D) -> void:
@@ -135,6 +138,7 @@ func take_damage(amount: int, from_x: float) -> void:
 	health = maxi(0, health - amount)
 	_invuln_timer = 1.0
 	health_changed.emit(health, max_health)
+	AudioManager.play_sfx("hurt")
 
 	# Classic Ninja Gaiden knockback pop.
 	var push_dir := -1.0 if from_x > global_position.x else 1.0

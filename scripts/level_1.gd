@@ -185,6 +185,7 @@ func _on_drone_destroyed(world_pos: Vector2) -> void:
 	_drones_destroyed += 1
 	_update_drones_label()
 	_shake_amount = maxf(_shake_amount, 12.0)
+	AudioManager.play_sfx("drone_explode", 0.10)
 
 	# Burst of neon sparks at drone explosion point.
 	for _i in 18:

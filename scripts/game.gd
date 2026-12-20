@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _play_intro_cutscene() -> void:
+	AudioManager.play_music("cinema")
 	var beats: Array[Dictionary] = [
 		{
 			# Multi-layer PNG parallax example! Back layer moves slowest, foreground moves fastest.
@@ -80,6 +81,7 @@ func _play_intro_cutscene() -> void:
 
 
 func _play_outro_cutscene() -> void:
+	AudioManager.play_music("victory")
 	var beats: Array[Dictionary] = [
 		{
 			"panel_id": "outro_escape",
@@ -120,6 +122,7 @@ func _run_cutscene(beats: Array[Dictionary], on_complete: Callable) -> void:
 func _start_level_1() -> void:
 	await _fade_to(1.0, 0.22)
 	_clear_current()
+	AudioManager.play_music("stage_1")
 
 	var level := level_1_scene.instantiate()
 	stage_holder.add_child(level)
